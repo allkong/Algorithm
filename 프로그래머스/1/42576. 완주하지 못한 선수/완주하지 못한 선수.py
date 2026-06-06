@@ -1,12 +1,4 @@
-def solution(participant, completion):
-    temp = 0
-    dic = {}
-    
-    for p in participant:
-        dic[hash(p)] = p
-        temp += hash(p)
-        
-    for c in completion:
-        temp -= hash(c)
+from collections import Counter
 
-    return dic[temp]
+def solution(participant, completion):
+    return list((Counter(participant) - Counter(completion)).keys())[0]
