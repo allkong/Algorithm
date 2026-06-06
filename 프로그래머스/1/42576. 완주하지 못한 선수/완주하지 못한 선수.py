@@ -1,8 +1,12 @@
 def solution(participant, completion):
-    participant.sort()
-    completion.sort()
+    temp = 0
+    dic = {}
     
-    for i in range(len(completion)):
-        if participant[i] != completion[i]:
-            return participant[i]
-    return participant[-1]
+    for p in participant:
+        dic[hash(p)] = p
+        temp += hash(p)
+        
+    for c in completion:
+        temp -= hash(c)
+
+    return dic[temp]
